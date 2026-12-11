@@ -1,0 +1,45 @@
+# Portfólio — Leonardo Amaral
+
+Landing page OnePage em **React 19 + Tailwind CSS v4 + Vite**, com menu hambúrguer no celular.
+
+## Como rodar
+
+```bash
+npm install
+npm run dev      # abre em http://localhost:5173
+npm run build    # gera a pasta dist/ para publicar
+npm run preview  # testa o build localmente
+```
+
+## O que trocar antes de publicar
+
+Tudo que muda fica em `src/data/`, sem mexer nos componentes:
+
+| Arquivo | O que editar |
+| --- | --- |
+| `site.js` | WhatsApp, e-mail, links e foto (`photo`) |
+| `projects.js` | Projetos, links e prints (`image`) |
+| `content.js` | Serviços, preços (`[SEU PREÇO]`, `[SEU PRAZO]`), passos e textos |
+
+- **Prints dos projetos:** salve a imagem em `public/projects/` e troque `image: null` por `image: './projects/nome.png'`.
+- **Sua foto:** salve em `public/foto.jpg` e use `photo: './foto.jpg'` em `site.js`.
+
+## Estrutura
+
+```
+src/
+  components/   Header, Hero, Portfolio, Services, Process, About, Contact, Footer, ui
+  data/         textos e links
+  index.css     tokens do tema (cores e fontes) com @theme do Tailwind v4
+```
+
+## Cores e fontes
+
+As cores ficam no bloco `@theme` de `src/index.css` e viram classes do Tailwind
+(`bg-surface`, `text-muted`, `text-accent`...). Para trocar a cor de destaque,
+altere só `--color-accent`.
+
+## Publicar
+
+O build usa `base: './'`, então a pasta `dist/` funciona em Vercel, Netlify ou
+GitHub Pages sem ajuste extra.

@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Tokens do design. No Tailwind v4 tudo vive aqui, sem tailwind.config.js.
+   Cada --color-* vira classes como bg-surface, text-muted, border-line... */
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-bg: #141821;
+  --color-surface: #1b2030;
+  --color-surface-2: #232a3a;
+  --color-line: #2a3142;
+  --color-line-soft: #232a3a;
+  --color-line-strong: #3a4358;
+  --color-line-hover: #5a6580;
+  --color-ink: #e8ebf2;
+  --color-muted: #a3acbe;
+
+  --color-accent: #9db4ff;
+  --color-mint: #8fd3c1;
+  --color-lilac: #c6b1f0;
+
+  /* cores do trecho de código */
+  --color-code: #8a94a8;
+  --color-code-prop: #b9c3da;
+  --color-code-num: #7c87a0;
+
+  --animate-blink: blink 1.1s steps(1) infinite;
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
