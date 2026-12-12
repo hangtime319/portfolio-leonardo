@@ -29,7 +29,7 @@ export function Icon({ name, size = 18, strokeWidth = 2.2, className }) {
 
 export function Container({ className = '', children }) {
   return (
-    <div className={`mx-auto w-full max-w-[1120px] px-6 ${className}`}>
+    <div className={`mx-auto w-full max-w-280 px-6 ${className}`}>
       {children}
     </div>
   )
